@@ -175,10 +175,10 @@ def table_countries(F):
     rows = []
     for lab, lst in (("Poorest quartile (lowest first)", poor), ("Richest quartile (highest first)", rich)):
         rows.append(r"\multicolumn{1}{l}{\emph{" + lab + "}} \\\\")
-        rows += [c + r" \\\\" for c in chunk(lst)]
+        rows += [c + r" \\" for c in chunk(lst)]
     s = r"""\begin{tabular}{l}
 \toprule
-Economies, ISO codes, sorted by GDP per worker \\\\
+Economies, ISO codes, sorted by GDP per worker \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -219,9 +219,9 @@ def table_barrier(B):
     j = B["joint"]
     s = r"""\begin{tabular}{lrrrrr}
 \toprule
- & & & \multicolumn{2}{c}{Effect of one s.d. on $\ln\pi_i$} & Given log GDP \\
+ & & & \multicolumn{2}{c}{Effect of one s.d. on $\ln\pi_i$} & \\
 \cmidrule(lr){4-5}
-Measure & Mean & S.d. & Coef. (se) & $R^2$ & per worker \\
+Measure & Mean & S.d. & Coef. (se) & $R^2$ & \multicolumn{1}{c}{\shortstack[c]{Coef. (se)\\given log GDP\\per worker}} \\
 \midrule
 """ + "\n".join(rows) + rf"""
 \bottomrule

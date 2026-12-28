@@ -7,38 +7,34 @@ Data on website adoption come from the World Bank Enterprise Surveys, which repo
 
 I measure size-dependent distortions using the elasticity of the firm-level revenue wedge with respect to productivity, $\rho_i$, estimated by \citet{BentoRestuccia2017} for 84 of the 162 economies. A higher $\rho_i$ implies that more productive firms retain a smaller share of their revenue relative to less productive firms. These distortions capture policies and institutions that treat producers differently, including taxes and subsidies, preferential access to credit, special tax arrangements, regulation and corruption \citep{RestucciaRogerson2008}. Following \citet{BentoRestuccia2017}, I use the US elasticity of 0.09 estimated by \citet{HsiehKlenow2014}. The Appendix provides further details on data construction.
 
-\medskip\noindent\textbf{Fact 1. Website adoption increases with income across all firm size categories.}
+\Needspace{5\baselineskip}\medskip\noindent\textbf{Fact 1. Website adoption increases with income across all firm size categories.}
 
 As shown in Table~\ref{tab:facts} and Figure~\ref{fig:facts}(a), website adoption increases from 39\% in the poorest quartile to 82\% in the richest quartile and 90\% in the United States. Even among firms with 100 or more workers, adoption increases from 71\% in the poorest quartile to 97\% in the United States. Differences in the distribution of firms across size categories therefore cannot fully explain the adoption gap between rich and poor countries. Among economies with available measures of size-dependent distortions, the adoption gap between the poorest quartile and the United States is 49.5 percentage points. This is the gap I seek to explain in Section~\ref{sec:results}.
 
 \begin{papertable}{Website adoption by income quartile and firm size, 162 economies}{tab:facts}
 \input{tables/tab_facts}
-\tabnote{Notes: Share of firms with their own website, World Bank Enterprise Surveys, latest survey of each economy from 2019 or later; the United States is the 2024 survey. Quartiles of GDP per worker (GDP in current US\$ over the employed labour force) with cutoffs US\$6,638, 20,008 and 50,973. ``All firms'' covers firms with five or more workers. GDP per worker is the quartile median; website shares are unweighted means across economies.}
+\tabnote{Share of firms with their own website, World Bank Enterprise Surveys, latest survey of each economy from 2019 or later (United States: 2024). ``All firms'' covers firms with five or more workers. Quartile cutoffs are US\$6,638, 20,008 and 50,973 of GDP per worker; GDP per worker is the quartile median and website shares are unweighted means across economies.}
 \end{papertable}
 
 
-\medskip\noindent\textbf{Fact 2. Within economies, website adoption increases with firm size, particularly in poorer economies.}
+\Needspace{5\baselineskip}\medskip\noindent\textbf{Fact 2. Within economies, website adoption increases with firm size, particularly in poorer economies.}
 
-In 154 of the 162 economies, large firms (100 or more workers) are more likely to have a website than small firms (5 to 19 workers). The difference in adoption rates between these two groups is 38 percentage points in the poorest quartile, compared to 13 percentage points in the richest quartile. Controlling for economy fixed effects, the probit index of website adoption, $\Phi^{-1}(p)$, increases by 0.337 (0.023) per log point of employment. This relationship weakens with income, with the estimated coefficient declining from 0.387 (0.056) in the poorest quartile to 0.251 (0.033) in the richest (Figure~\ref{fig:facts}(b)).
+In 154 of the 162 economies, large firms (100 or more workers) are more likely to have a website than small firms (5 to 19 workers). The difference in adoption rates between these two groups is 38 percentage points in the poorest quartile, compared to 13 percentage points in the richest quartile. Controlling for economy fixed effects, the probit index of website adoption, $\Phi^{-1}(p)$, increases by 0.337 (0.023) per log point of employment, with the standard error in parentheses. This relationship weakens with income, with the estimated coefficient declining from 0.387 (0.056) in the poorest quartile to 0.251 (0.033) in the richest (Figure~\ref{fig:facts}(b)).
 
 Importantly, the relationship between adoption and firm size within economies is similar in magnitude to that between adoption and income across economies. Regressing the probit index on log employment and log GDP per worker without economy fixed effects yields coefficients of 0.337 (0.019) and 0.359 (0.028), respectively. I cannot reject the hypothesis that the two coefficients are equal ($p = 0.56$). As I show in Section~\ref{sec:model}, this is a prediction of the model. Taken together, the first two facts suggest that an explanation for the adoption gap must account for lower adoption among firms of all sizes in poorer economies. This is consistent with a wage channel through which lower wages reduce the gains from adoption at any given firm size.
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=\textwidth]{fig1_facts}
-\caption{Facts 1 and 2: website adoption rises with income at every firm size, and larger firms adopt more, most steeply in poor economies}
-\label{fig:facts}
-\tabnote{Notes: Panel (a) plots the share of firms with a website against GDP per worker (log scale) for each of 162 economies and each size group, with a probit fit of the share on log GDP per worker for each size group. Panel (b) plots the probit index of the share, $\Phi^{-1}(p)$, against firm size by income quartile and for the United States.}
-\end{figure}
+\begin{paperfigure}
+\includegraphics[width=\linewidth]{fig1_facts}
+\caption{Facts 1 and 2: website adoption rises with income at every firm size, and larger firms adopt more, most steeply in poor economies\label{fig:facts}}
+\fignote{Panel (a): share of firms with a website against GDP per worker (log scale), 162 economies, with a probit fit by size group. Panel (b): probit index of the share, $\Phi^{-1}(p)$, by firm size for each income quartile and the United States.}
+\end{paperfigure}
 
-\medskip\noindent\textbf{Fact 3. The elasticity of distortions with respect to productivity varies little across income quartiles.}
+\Needspace{5\baselineskip}\medskip\noindent\textbf{Fact 3. The elasticity of distortions with respect to productivity varies little across income quartiles.}
 
-Across the 84 economies, the average elasticity is 0.52 in the poorest quartile, 0.52 in the second, 0.53 in the third, and 0.46 in the richest (Figure~\ref{fig:distortions}). The United States stands out with an elasticity of 0.09. Regressing log GDP per capita on the elasticity, as in \citet{BentoRestuccia2017}, gives a coefficient of $-2.86$ (1.21). Excluding the United States, it falls to $-1.83$ (1.27) and is no longer statistically significant. Controlling for log GDP per worker, I also find no statistically significant relationship between the elasticity of distortions and website adoption. These findings suggest that differences in size-dependent distortions may play a greater role in explaining the adoption gap between the poorest quartile and the United States than between the poorest and richest quartiles.
+Across the 84 economies, the average elasticity is 0.52 in the poorest quartile, 0.52 in the second, 0.53 in the third, and 0.46 in the richest (Figure~\ref{fig:distortions}). The United States stands out with an elasticity of 0.09. Regressing log GDP per capita on the elasticity, as in \citet{BentoRestuccia2017}, gives a coefficient of $-2.86$ (1.21). Excluding the United States, the coefficient moves towards zero, to $-1.83$ (1.27), and is no longer statistically significant. Controlling for log GDP per worker, I also find no statistically significant relationship between the elasticity of distortions and website adoption. These findings suggest that differences in size-dependent distortions may play a greater role in explaining the adoption gap between the poorest quartile and the United States than between the poorest and richest quartiles.
 
-\begin{figure}[!tb]
-\centering
-\includegraphics[width=0.62\textwidth]{fig2_distortions}
-\caption{Fact 3: the elasticity of distortions to productivity barely differs across income quartiles}
-\label{fig:distortions}
-\tabnote{Notes: $\rho_i$ is the elasticity of the firm-level wedge to productivity estimated by Bento and Restuccia (2017) from Enterprise Survey microdata, 84 economies; the United States is 0.09 (Hsieh and Klenow 2014). The dashed line is the fitted regression on log GDP per worker, slope $-0.009$ (0.008).}
-\end{figure}
+\begin{paperfigure}[0.62\textwidth]
+\includegraphics[width=\linewidth]{fig2_distortions}
+\caption{Fact 3: the elasticity of distortions to productivity barely differs across income quartiles\label{fig:distortions}}
+\fignote{$\rho_i$ is the elasticity of the firm-level wedge to productivity from Bento and Restuccia (2017), 84 economies (8 in the richest quartile); the United States is 0.09 (Hsieh and Klenow 2014). The dashed line is the regression on log GDP per worker, slope $-0.009$ (0.008).}
+\end{paperfigure}

@@ -5,12 +5,12 @@ A model period corresponds to one year. Table~\ref{tab:calibration} reports the 
 
 \begin{papertable}{Calibration}{tab:calibration}
 \input{tables/tab_calibration}
-\tabnote{Notes: A period is one year. $m = 1-\alpha-\gamma = 0.15$ and $r = 1/\beta - 1 + \delta$. The four fitted parameters match the four US targets exactly. For $\sigma_\varepsilon$, the three size groups are placed at 10, 45 and 250 workers to express the Fact 2 slope per log point of employment; placing the top group at 150 or 500 workers gives 2.53 or 3.63.}
+\tabnote{$m = 1-\alpha-\gamma = 0.15$ and $r = 1/\beta - 1 + \delta$. For $\sigma_\varepsilon$, the three size groups are placed at 10, 45 and 250 workers to express the Fact 2 slope per log point of employment.}
 \end{papertable}
 
 \subsection{Benchmark calibration}
 
-Following \citet{RestucciaRogerson2008}, I set the capital and labour income shares to $\alpha = 0.283$ and $\gamma = 0.567$, respectively, implying a profit share of $m = 1 - \alpha - \gamma = 0.15$. I set the discount factor to $\beta = 0.96$ and the annual depreciation rate to $\delta = 0.08$. Following \citet{BentoRestuccia2017}, I set $\rho_{US} = 0.09$, using the estimate of \citet{HsiehKlenow2014} for US manufacturing plants. \citet{Ayerst2025} shows that measuring distortions without accounting for technology adoption can overstate their size dependence. In my model, the elasticity measured using productivity after adoption is 98.6\% of the underlying elasticity in the poorest quartile. The difference is small because the productivity gain from adoption is modest relative to the dispersion of establishment productivity.
+Following \citet{RestucciaRogerson2008}, I set the capital and labour income shares to $\alpha = 0.283$ and $\gamma = 0.567$, respectively, implying a profit share of $m = 1 - \alpha - \gamma = 0.15$. I set the discount factor to $\beta = 0.96$ and the annual depreciation rate to $\delta = 0.08$. Following \citet{BentoRestuccia2017}, I set $\rho_{US} = 0.09$, using the estimate of \citet{HsiehKlenow2014} for US manufacturing plants. \citet{Ayerst2025} shows that measuring distortions without accounting for technology adoption can overstate their size dependence. In my model, the elasticity measured using productivity after adoption is slightly lower, at 98.6\% of the underlying elasticity in the poorest quartile. The difference is small because the productivity gain from adoption is modest relative to the dispersion of establishment productivity.
 
 To calibrate the productivity gain from adoption, $B$, I draw on \citet{Cusolito2020}, who examine the effect of website adoption on employment among manufacturing firms in developing economies. Their estimated coefficient on website adoption is 0.215 (0.040), where the dependent variable is the change in log employment. I set $B = 1.03$, implying an increase in employment of approximately 22\% following adoption ($B^{1/m} = 1.22$), consistent with their estimate. To calibrate the dispersion of adoption costs, $\sigma_\varepsilon$, I use the relationship between firm size and website adoption documented in Fact 2. From equation~(\ref{eq:rule}), the slope of the probit index of adoption with respect to log employment within an economy is $1/\sigma_\varepsilon$. The estimated coefficient of 0.337 (0.023) across 162 economies therefore implies $\sigma_\varepsilon = 2.97$. I use the pooled estimate because website adoption in the United States is already high across all firm size categories, ranging from 87\% to 97\%, while the broader sample provides considerably more variation in adoption rates. This calibration is approximate, since the theoretical adoption rule depends on employment in the absence of adoption, while the data measure observed employment. Section~\ref{sec:res_sens} examines the sensitivity of the results to alternative values of $\sigma_\varepsilon$.
 
@@ -18,11 +18,11 @@ I jointly calibrate $\sigma_s$ and $E/M$ to match two US moments from \citet{Res
 
 \begin{papertable}{United States: targeted and untargeted moments}{tab:usmoments}
 \input{tables/tab_us_moments}
-\tabnote{Notes: Size facts from US Census Bureau data for 1997 as reported by Restuccia and Rogerson (2008). Website shares from the 2024 US Enterprise Survey.}
+\tabnote{Size moments from US Census Bureau data for 1997 as reported by Restuccia and Rogerson (2008); website shares from the 2024 US Enterprise Survey.}
 \end{papertable}
 
 \subsection{Cross-country calibration}
 
 Following \citet{Chen2020}, I apply the model to 84 other economies. For each, I choose $A_i$ so that $w_i$ equals $\gamma$ times GDP per worker \citep{WDI}, and use $\rho_i$ from \citet{BentoRestuccia2017}. I extend the US normalisation $\pi_i=1$ of \citet{ParentePrescott1994} to all economies and hold the remaining parameters fixed. Although I use the pooled size gradient in the calibration, I do not target the aggregate adoption rate of any economy outside the United States.
 
-The common component of the cost of adopting and maintaining a website, $F$, is US\$2,271 per year, equivalent to 2.3\% of the annual US model wage and 97\% of the median annual model wage in the poorest quartile.
+The common component of the cost of adopting and maintaining a website, $F$, is US\$2,271 per year, equivalent to 2.3\% of the annual US model wage and 97\% of the median annual model wage in the poorest quartile of the calibration sample.
