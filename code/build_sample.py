@@ -9,7 +9,7 @@ Output: data/sample.csv, one row per economy, with
                         = GDP (current US$) / [labour force x (1 - unemployment rate)]
   gdp_pw_ppp            GDP per person employed, constant 2021 PPP $ (WDI), for comparison
   gdppc_usd             GDP per capita, current US$
-  rho                   Bento-Restuccia (2017) elasticity of distortions to productivity
+  rho                   Bento-Restuccia (2017) elasticity of distortions with respect to productivity
                         (missing for economies not in their sample)
   plus the country-level firm measures from the same survey year (Section 6).
 

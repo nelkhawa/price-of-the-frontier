@@ -97,7 +97,7 @@ def fig2():
            transform=a.transAxes, fontsize=7.5, color="#444")
     a.set_xscale("log"); a.set_xticks([1000, 10000, 100000]); a.set_xticklabels(["1,000", "10,000", "100,000"])
     a.set_ylim(0, 0.8); a.set_xlabel("GDP per worker, US$ (log scale)")
-    a.set_ylabel("Elasticity of distortions to productivity, " + r"$\rho_i$")
+    a.set_ylabel("Elasticity of distortions with respect to productivity, " + r"$\rho_i$")
     fig.tight_layout(); save(fig, "fig2_distortions")
 
 

@@ -52,7 +52,9 @@ Table files in `paper/tables/` are generated and should not be edited by hand.
 - GDP per worker: WDI `NY.GDP.MKTP.CD` divided by `SL.TLF.TOTL.IN` times one minus
   `SL.UEM.TOTL.ZS` (all from `api.worldbank.org`).
 - Distortion elasticities: Bento and Restuccia (2017), openICPSR 116406, column `elas`.
-- The data were downloaded on 25 December 2026; `data/raw/DOWNLOAD_LOG.txt` records the calls.
+- The series were first accessed in November 2026, the access date cited in the paper. The files in
+  `data/raw/` were downloaded on 25 and 26 December 2026 for this replication folder;
+  `data/raw/DOWNLOAD_LOG.txt` records the calls.
   If the World Bank revises a series, re-running step 0 can move the third decimal of some numbers.
 
 ## Compiling the paper

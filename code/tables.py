@@ -60,8 +60,8 @@ $\alpha$ & {bm['alpha']} & Capital income share (Restuccia and Rogerson 2008, Ta
 $\gamma$ & {bm['gamma']} & Labour income share (Restuccia and Rogerson 2008, Table 1) \\
 $\beta$ & {bm['beta']} & Real rate of return of 4\% (Restuccia and Rogerson 2008, Table 1) \\
 $\delta$ & {bm['delta']} & Investment to output ratio (Restuccia and Rogerson 2008, Table 1) \\
-$\rho_{{US}}$ & {bm['rho_US']} & US elasticity of distortions to productivity (Hsieh and Klenow 2014, as in Bento and Restuccia 2017) \\
-$B$ & {bm['B']} & Adopters employ 22\% more workers, $B^{{1/m}}={f2(bm['B_employment_multiple'])}$ (Cusolito, Lederman and Pe\~na 2020, Table 4) \\
+$\rho_{{US}}$ & {bm['rho_US']} & US elasticity of distortions with respect to productivity (Hsieh and Klenow 2014, as in Bento and Restuccia 2017) \\
+$B$ & {bm['B']} & Employment effect of a website, 0.215 (Cusolito, Lederman and Pe\~na 2020, Table 4); implies $B^{{1/m}}={f2(bm['B_employment_multiple'])}$ \\
 \midrule
 \multicolumn{{3}}{{l}}{{\emph{{Estimated from the data (Fact 2)}}}} \\
 $\sigma_\varepsilon$ & {f2(bm['sigma_eps'])} & $1/${F['fact2_size_slope_FE']['slope']:.3f}: the within-economy slope of the probit index of adoption in log firm size (Fact 2, 162 economies) \\
@@ -217,7 +217,7 @@ def table_barrier(B):
         short = {"Management practices index (medium and large firms)": "Management practices index", "Firms with a bank loan or line of credit (\\%)": "Firms with a bank loan or credit line (\\%)"}
         rows.append(f"{short.get(r['measure'], r['measure'])} & {r['mean']:.1f} & {r['sd']:.1f} & {r['coef_per_sd']:.2f} ({r['se']:.2f}) & {r['R2']:.2f} & {ci} \\\\")
     j = B["joint"]
-    s = r"""\begin{tabular}{lrrrrr}
+    s = r"""\begin{tabular}{lrr@{\hspace{9pt}}rrr}
 \toprule
  & & & \multicolumn{2}{c}{Effect of one s.d. on $\ln\pi_i$} & \\
 \cmidrule(lr){4-5}
