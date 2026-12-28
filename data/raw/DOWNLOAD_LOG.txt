@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-25",
+ "rows": {
+  "WB_ES_T_T5": 5536,
+  "WB_ES_T_BREADY_WK1": 5474,
+  "WB_ES_T_WK8": 5517,
+  "WB_ES_T_MGMT1": 2482,
+  "WB_ES_T_TR16": 5536,
+  "NY.GDP.MKTP.CD": 6786,
+  "SL.TLF.TOTL.IN": 6786,
+  "SL.UEM.TOTL.ZS": 6786,
+  "NY.GDP.PCAP.CD": 6786,
+  "SL.GDP.PCAP.EM.KD": 6786,
+  "WB_ES_T_TR21": 3056,
+  "WB_ES_T_FIN14": 5524
+ },
+ "notes": [
+  "2026-12-26: TR16 -> exporting_direct, TR21 -> foreign_inputs, FIN14 -> bank_loan re-downloaded after the label check; TR5 and FIN13 dropped. Other series are the 2026-12-25 downloads."
+ ]
+}

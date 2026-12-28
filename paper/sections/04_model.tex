@@ -1,0 +1,76 @@
+\section{Model}
+\label{sec:model}
+
+\subsection{Economic environment}
+
+The facts documented in Section~\ref{sec:facts} highlight the importance of accounting for differences in technology adoption both across and within countries. To examine the role of aggregate productivity and size-dependent distortions in explaining these differences, I adapt the framework of \citet{RestucciaRogerson2008} to incorporate firms' technology adoption decisions. Given the cross-sectional nature of the data, I consider a single period of the steady-state economy.
+
+A continuum of establishments, the model counterpart of heterogeneous firms in the data, differ in productivity, operate a decreasing returns technology in capital and labour, and hire workers in a common labour market. \citet{RestucciaRogerson2008} already consider distortions that tax more productive establishments and subsidise less productive ones. I adopt the constant-elasticity form of these distortions in \citet{BentoRestuccia2017} and introduce two modifications to the framework. First, establishments can adopt a more productive technology at a fixed cost in goods, following \citet{Chen2020}. Second, I allow for a country-specific barrier that raises the cost of adoption, as in \citet{ParentePrescott1994}. In the benchmark exercise, I hold this barrier constant across economies, allowing only aggregate productivity and size-dependent distortions to vary.
+
+An establishment with productivity $s$ in an economy with aggregate productivity $A$ produces output using capital $k$ and labour $n$ according to
+\begin{equation}\label{eq:tech}
+y = A s k^{\alpha} n^{\gamma}, \qquad \alpha + \gamma < 1.
+\end{equation}
+Decreasing returns to scale ensure that each establishment operates at a finite size that increases with its productivity. Let $m = 1 - \alpha - \gamma$ denote the share of revenue net of distortions remaining as profit after payments to capital and labour.
+
+Following \citet{BentoRestuccia2017}, establishments face a revenue wedge that varies with their productivity,
+\begin{equation}\label{eq:wedge}
+1 - \tau(s) = s^{-\rho}.
+\end{equation}
+The parameter $\rho$ captures the elasticity of distortions with respect to productivity, with $-\rho$ the productivity elasticity of the share of revenue an establishment retains. A higher $\rho$ implies that more productive establishments retain a smaller share of their revenue relative to less productive establishments.
+
+\subsection{The establishment's problem}
+
+Given the wage $w$ and the rental rate of capital $r$, an establishment chooses capital and labour to maximise profits net of distortions,
+\begin{equation}\label{eq:profit}
+\Pi(s) = \max_{k,n}\left\{(1-\tau(s))\, A s k^{\alpha} n^{\gamma} - r k - w n\right\} = m R(s),
+\end{equation}
+where $r = 1/\beta - 1 + \delta$ is the steady-state rental rate of capital, determined by the discount factor $\beta$ and the depreciation rate $\delta$, and
+\[
+R(s) = \left[(1-\tau(s))\, A s \left(\frac{\alpha}{r}\right)^{\alpha} \left(\frac{\gamma}{w}\right)^{\gamma}\right]^{1/m}
+\]
+is revenue net of distortions. The first-order conditions yield $n(s) = \gamma R(s)/w$ and $k(s) = \alpha R(s)/r$. Since profits and the wage bill are constant shares of revenue net of distortions, they are proportional to one another,
+\[
+\Pi(s) = \frac{m}{\gamma}\, w\, n(s).
+\]
+An establishment can increase its productivity from $As$ to $BAs$, where $B > 1$, by incurring a fixed cost of $\pi F e^{\varepsilon}$ in units of output at world prices. Following \citet{Chen2020}, the adoption cost is paid in goods each period. $F$ denotes the common component of the adoption cost at world prices, $\pi > 0$ is a country-specific barrier that scales this cost\footnote{Technology-specific obstacles may include inadequate digital infrastructure, insufficient technical skills to implement a technology or difficulty financing its adoption. Such obstacles may operate at the economy or firm level. In the model, $\pi_i$ captures a country-specific multiplier on the cost of adoption, while $\varepsilon$ captures heterogeneity in adoption costs and returns across establishments.}, and $\varepsilon \sim N(0, \sigma_{\varepsilon}^2)$ captures heterogeneity across establishments in adoption costs and in the returns to adoption, rather than cost differences alone.
+
+Since productivity enters $R(s)$ to the power $1/m$, adoption increases revenue, employment, capital and profits by a factor of $B^{1/m}$. An establishment adopts if the increase in profits is sufficient to cover the cost of adoption,
+\begin{equation}\label{eq:adopt}
+(B^{1/m} - 1)\, \Pi(s) \geq \pi F e^{\varepsilon}.
+\end{equation}
+While the fixed cost of adoption is priced in world goods, the gains from adoption are proportional to the establishment's wage bill. Establishments employing the same number of workers in different economies may therefore face considerably different incentives to adopt the same technology. At lower prevailing wages, the gains from adoption may be insufficient to justify its cost. Section~\ref{sec:res_sens} examines the sensitivity of the results to allowing part of the adoption cost to be paid in local labour.
+
+\textbf{Result 1 (The adoption rule).} Substituting $\Pi(s) = m w n(s)/\gamma$ into equation~(\ref{eq:adopt}), taking logs and defining $c = \gamma \pi F / [m (B^{1/m} - 1)]$ yields
+\begin{equation}\label{eq:rule}
+\ln w + \ln n(s) \geq \ln c + \varepsilon, \qquad p(n) = \Phi\!\left(\frac{\ln w + \ln n - \ln c}{\sigma_{\varepsilon}}\right),
+\end{equation}
+where $p(n)$ is the probability of adoption for an establishment that would employ $n$ workers in the absence of adoption, and $\Phi$ is the standard normal cumulative distribution function. The probability of adoption increases with both firm size and the local wage.
+
+\subsection{Equilibrium}
+
+A mass $M$ of establishments draws productivity $s$ from a lognormal distribution $G(s)$, with $\ln s$ having standard deviation $\sigma_s$. Given a fixed labour supply $E$, the equilibrium wage clears the labour market,
+\begin{equation}\label{eq:lmc}
+M \int n(s)\left[1 + p(s)\,(B^{1/m} - 1)\right] dG(s) = E,
+\end{equation}
+where $p(s) = p(n(s))$ and the term in brackets accounts for the additional labour employed by adopting establishments.
+
+Since labour receives a constant share $\gamma$ of revenue net of distortions, the equilibrium wage is proportional to aggregate revenue per worker net of distortions,
+\begin{equation}\label{eq:wage}
+w_i = \gamma \frac{\widetilde{Y}_i}{E_i}, \qquad \widetilde{Y}_i = M \int (1-\tau(s))\, y(s)\left[1 + p(s)(B^{1/m} - 1)\right] dG(s).
+\end{equation}
+In the benchmark calibration, I equate GDP per worker to $\widetilde{Y}_i/E_i$ to determine aggregate productivity $A_i$. The level of distortions is therefore absorbed into $A_i$, while their size dependence is measured separately by $\rho_i$. Section~\ref{sec:res_sens} considers an alternative calibration using output per worker before distortions.
+
+I normalise $\pi_i = 1$ in the United States and hold it at one across all economies in the benchmark exercise. This allows me to abstract from systematic cross-country differences in technology-specific obstacles to adoption while allowing aggregate productivity and size-dependent distortions to vary. In Section~\ref{sec:res_barrier}, I recover the value of $\pi_i$ required to match each economy's observed adoption rate. This residual captures unmodelled determinants of adoption, measurement error and limitations of the model.
+
+\subsection{Model predictions}
+
+\textbf{Result 2 (The wage channel).} Higher aggregate productivity $A_i$ raises the equilibrium wage, while employment at a given establishment changes relatively little, as both the labour supply and the mass of establishments are fixed. Consequently, the gains from adoption increase with aggregate productivity, while the fixed cost of adoption remains unchanged. Lower aggregate productivity can therefore give rise to lower adoption rates even in the absence of cross-country differences in technology-specific obstacles.
+
+\textbf{Result 3 (The distortion channel).} A higher elasticity of distortions reduces the scale of the most productive establishments, lowering their gains from adoption. In the calibrated model, it also reduces the equilibrium wage, lowering the probability of adoption at any given firm size. Moreover, distortions affect the composition of establishments within each size category and the share that meet the five-worker threshold of the Enterprise Surveys. Their effect on aggregate adoption therefore operates through both establishments' adoption decisions and changes in the distribution of firm size.
+
+\textbf{Result 4 (Firm size and income).} Equation~(\ref{eq:rule}) implies that log employment prior to adoption and log wages enter the adoption decision with the same coefficient, $1/\sigma_{\varepsilon}$. Given the proportionality between wages and GDP per worker in equation~(\ref{eq:wage}), the model predicts that the relationship between adoption and firm size within economies should be similar in magnitude to that between adoption and income across economies.
+
+Consistent with this prediction, the estimated coefficients in Fact 2 are 0.337 and 0.359, respectively, and I cannot reject their equality ($p = 0.56$). This comparison is approximate, since the data measure observed employment, which may itself be affected by adoption. Moreover, across the 84 economies with measured distortions, the model predicts an average size gradient of 0.39 in the poorest quartile and 0.36 in the richest, compared to 0.36 and 0.27 in the data for the same economies. The model therefore does not fully reproduce the stronger relationship between firm size and adoption observed in poorer economies.
+
+The model abstracts from entry, adoption dynamics and financial frictions. I also hold average establishment size $E/M$ and the dispersion of productivity $\sigma_s$ at their US values across economies. Since average establishment size increases with income and decreases with the size dependence of distortions \citep{BentoRestuccia2017}, holding it constant excludes an additional channel through which poorer economies may experience lower adoption.

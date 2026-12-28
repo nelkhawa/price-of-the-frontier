@@ -1,0 +1,88 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Cross-country differences in website adoption}
+\label{sec:res_quartile}
+
+The model accounts for 85\% of the 49.5 percentage point gap in website adoption between the poorest quartile and the United States, with a 90\% confidence interval of 76\% to 97\% (Table~\ref{tab:results} and Figure~\ref{fig:test}(a)). It accounts for 81\% of the gap between the richest and poorest quartiles. The calibration targets the firm-size gradient within economies. The model's fit across economies reflects how closely this gradient approximates the income gradient, which I do not target (Fact 2 and Result 4). In the poorest quartile, the model predicts that 47.3\% of firms have a website, compared to 40.1\% in the data. This leaves 15\% of the gap with the United States unexplained.
+
+\begin{papertable}{Model against data by income quartile, and the two channels}{tab:results}\setlength{\tabcolsep}{3pt}
+\input{tables/tab_results}
+\tabnote{Notes: 84 economies with a measured $\rho_i$ plus the United States, sorted by the quartile cutoffs of the 162-economy sample. Each economy enters with its own $A_i$ and $\rho_i$ and $\pi_i = 1$. ``US distortions'' sets $\rho_i = 0.09$ and keeps $A_i$; ``US productivity'' sets $A_i = A_{US}$ and keeps $\rho_i$. Shares are the model's gap divided by the data gap. The 90\% interval resamples the 84 economies 2,000 times.}
+\end{papertable}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{fig3_test}
+\caption{Model against data: by income quartile, and by firm size in the poorest quartile}
+\label{fig:test}
+\tabnote{Notes: Data in black, model in blue, counterfactuals in orange (US distortions) and green (US productivity). Only the US all-firm share is targeted. Panel (b) splits the poorest quartile by firm size, which the calibration does not target.}
+\end{figure}
+
+\subsection{The relative importance of the wage and distortion channels}
+\label{sec:res_decomp}
+
+To separate the two channels, I set aggregate productivity and the elasticity of distortions to their US values in turn, following \citet{Ayerst2025}. With $\rho_i=0.09$ in every economy, differences in aggregate productivity alone account for 73\% of the adoption gap between the poorest quartile and the United States, with a 90\% confidence interval of 65\% to 83\% (Table~\ref{tab:results}). At US productivity, differences in size-dependent distortions alone account for 5\%.
+
+The two shares do not sum to 85\% because the channels interact. At US productivity, setting $\rho_i$ to the US value raises adoption in the poorest quartile by only 2.7 percentage points, from 86.9\% to 89.6\%. At the lower productivity levels of these economies, more firms are close to the adoption threshold. Setting $\rho_i$ to the US value in every economy now raises adoption in the poorest quartile by 6.1 points, from 47.3\% to 53.4\%. This closes 12\% of the gap with the United States and 7\% of the gap between the richest and poorest quartiles, consistent with the smaller difference in distortions between quartiles (Fact 3).
+
+The increase in measured adoption reflects a change in which firms meet the survey's five-worker threshold. In the poorest quartile, 89\% of establishments initially employing five or more workers shrink and 49\% fall below the threshold. Since those that fall below it are less likely to adopt, their exclusion raises measured adoption. When I hold the sample fixed at establishments that initially employed at least five workers before adoption, the adoption rate falls from 46\% to 39\%. This decline occurs even though the probability of adoption at a given size rises by 2 to 3 percentage points for firms employing 10 to 250 workers.
+
+\citet{Ayerst2025} attributes about one third of the adoption lag between the lowest-income countries and the United States to size-dependent distortions. I examine the share of firms using a technology already available in every economy.
+
+\subsection{Differences in adoption by firm size}
+\label{sec:res_size}
+
+The calibration does not target adoption within individual size categories. The observed adoption gap between the poorest quartile and the United States narrows from 54.2 percentage points among small firms to 25.8 among large firms (Table~\ref{tab:bysize} and Figure~\ref{fig:test}(b)). The model accounts for 85\% of the gap among small firms, 76\% among medium-sized firms and 58\% among large firms. Setting the elasticity of distortions to the US value raises adoption by 4.2 points among small firms in the poorest quartile but leaves it virtually unchanged among large firms.
+
+\begin{papertable}{Poorest quartile by firm size (not targeted)}{tab:bysize}
+\input{tables/tab_by_size}
+\tabnote{Notes: Entries are shares of firms with a website (\%). ``US dist.'' gives the poorest quartile its own $A_i$ and the US $\rho$. The gap is the US data share minus the poorest-quartile data share, and ``Share of the gap'' is the model's gap divided by it.}
+\end{papertable}
+
+The model overpredicts adoption among large firms in the poorest quartile by 12.4 percentage points. One reason is that differences in wages have a smaller effect on adoption among larger firms. Raising aggregate productivity in the poorest quartile to the US level increases the probability of adoption by 18 percentage points for a firm with 250 workers, compared to 43 percentage points for a firm with 10 workers. Moreover, adoption raises employment by approximately 22\% in the model, moving some adopting firms into larger size categories. Grouping firms by pre-adoption employment lowers predicted adoption among large firms from 83.5\% to 74.1\%, accounting for approximately three quarters of the discrepancy with the observed rate of 71.1\%. I retain observed employment for comparability with the Enterprise Surveys, although adoption may itself affect employment \citep{Cusolito2020}.
+
+\subsection{Model performance across economies}
+\label{sec:res_countries}
+
+{\sloppy Figure~\ref{fig:countries} compares observed and model-predicted website adoption rates across the 84 economies. The correlation between the two is 0.67, with a mean absolute error of 12.5 percentage points. A one log point increase in GDP per worker is associated with a 13.1 percentage point increase in website adoption in the data, compared to 11.8 percentage points in the model. While the model captures much of the systematic relationship between income and adoption, considerable variation across individual economies remains unexplained.\par}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\textwidth]{fig4_countries}
+\caption{Model against data across 84 economies}
+\label{fig:countries}
+\tabnote{Notes: Each point is an economy and the line is the 45 degree line. Points above the line are economies whose residual $\pi_i$ exceeds the US value of 1. Correlation 0.67, mean absolute error 12.5 points.}
+\end{figure}
+
+\subsection{Sensitivity analysis}
+\label{sec:res_sens}
+
+In each exercise, I recalibrate $\sigma_s$, $E/M$, $F$ and $A_{US}$ to the same US targets (Table~\ref{tab:sensitivity}). Greater dispersion in adoption costs weakens the relationship between firm revenues and adoption. Using the US size gradient alone raises $\sigma_\varepsilon$ from 2.97 to 4.45 and reduces the share of the gap explained from 85\% to 52\% (Figure~\ref{fig:sensitivity}(a)). Varying $B$ from 1.01 to 1.06 has little effect. The model explains between 84\% and 87\% of the gap because recalibrating $F$ largely offsets the change in gains. Using output per worker before distortions to calibrate aggregate productivity raises the share explained to 88\%.
+
+\begin{papertable}{Sensitivity}{tab:sensitivity}\setlength{\tabcolsep}{2pt}
+\input{tables/tab_sensitivity}
+\tabnote{Notes: One parameter changes at a time and $\sigma_s$, $E/M$, $F$ and $A_{US}$ are recalibrated to the same US targets. ``Experiment'' is the rise in the poorest quartile's adoption when $\rho_i$ is set to 0.09 in every economy, as a share of the data gap to the US. ``Cost in local labour'' is the share of the adoption cost paid at the local wage. Corr. is the correlation of model and data across the 84 economies.}
+\end{papertable}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{fig5_sensitivity}
+\caption{Sensitivity: cost dispersion and what the cost is made of}
+\label{fig:sensitivity}
+\tabnote{Notes: Panel (a) varies $\sigma_\varepsilon$; the benchmark 2.97 comes from Fact 2 and 4.45 from the US size gradient alone. Panel (b) varies the share of the adoption cost paid in local labour.}
+\end{figure}
+
+The wage channel depends on how much of the cost of adopting and maintaining a website is paid in local labour. As this share rises to a quarter, a half and three quarters, the model accounts for 78\%, 68\% and 52\% of the gap, respectively (Figure~\ref{fig:sensitivity}(b)). When the entire cost is paid in labour, as in \citet{Ayerst2025}, both costs and gains scale with local wages. The wage channel then disappears, the share explained falls to 2\%, and the correlation between observed and predicted adoption falls from 0.67 to 0.09. The data do not establish what share of costs is paid locally.
+
+\subsection{Correlates of the residual}
+\label{sec:res_barrier}
+
+For each economy, I recover the cost multiplier $\pi_i$ that matches observed adoption, holding all other parameters fixed. A value above one indicates that the benchmark overpredicts adoption. Across the 84 economies, the median is 1.20 and the interquartile range is 0.49 to 2.94. The median is 1.92 in the poorest quartile and 0.63 in the richest.
+
+All six Enterprise Survey measures of firm capabilities, access to finance and openness to international markets are negatively associated with $\ln\pi_i$, including after controlling for log GDP per worker (Table~\ref{tab:barrier}). For example, a one standard deviation increase in the share of firms offering formal training is associated with a 0.65 decrease in $\ln\pi_i$ before controls. Log GDP per worker alone explains 2\% of the variation in $\ln\pi_i$. Adding the five measures available across all firm size categories raises this share to 39\%. These correlations are consistent with the literature on firm capabilities, access to finance and trade \citep{Bustos2011, ColeGreenwoodSanchez2016, CireraCominCruz2022}, although they do not establish causality.
+
+\begin{papertable}{What the residual correlates with}{tab:barrier}\setlength{\tabcolsep}{1.5pt}
+\input{tables/tab_barrier}
+\tabnote{Notes: $\pi_i$ is the multiplier on $F$ that makes the model match each economy's website share exactly, with the US at 1. Each row is a separate regression of $\ln \pi_i$ on the standardised measure across the 84 economies, and the last column adds log GDP per worker as a control. Measures come from the same Enterprise Survey as the website share. The management practices index covers medium and large firms only and is excluded from the joint regression.}
+\end{papertable}
