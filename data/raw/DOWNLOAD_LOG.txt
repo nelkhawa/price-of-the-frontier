@@ -15,6 +15,7 @@
   "WB_ES_T_FIN14": 5524
  },
  "notes": [
-  "2026-12-26: TR16 -> exporting_direct, TR21 -> foreign_inputs, FIN14 -> bank_loan re-downloaded after the label check; TR5 and FIN13 dropped. Other series are the 2026-12-25 downloads."
+  "2026-12-26: TR16 -> exporting_direct, TR21 -> foreign_inputs, FIN14 -> bank_loan re-downloaded after the label check; TR5 and FIN13 dropped. Other series are the 2026-12-25 downloads.",
+  "The series were first accessed in November 2026 (the access date cited in the paper); these files are the 2026-12-25 and 2026-12-26 downloads for the replication folder."
  ]
 }

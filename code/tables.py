@@ -217,7 +217,7 @@ def table_barrier(B):
         short = {"Management practices index (medium and large firms)": "Management practices index", "Firms with a bank loan or line of credit (\\%)": "Firms with a bank loan or credit line (\\%)"}
         rows.append(f"{short.get(r['measure'], r['measure'])} & {r['mean']:.1f} & {r['sd']:.1f} & {r['coef_per_sd']:.2f} ({r['se']:.2f}) & {r['R2']:.2f} & {ci} \\\\")
     j = B["joint"]
-    s = r"""\begin{tabular}{lrr@{\hspace{9pt}}rrr}
+    s = r"""\begin{tabular}{lr@{\hspace{6pt}}r@{\hspace{5pt}}rrr}
 \toprule
  & & & \multicolumn{2}{c}{Effect of one s.d. on $\ln\pi_i$} & \\
 \cmidrule(lr){4-5}
